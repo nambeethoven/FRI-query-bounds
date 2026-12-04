@@ -1,0 +1,24 @@
+name = "G512"
+defaultTargets = ["G512", "G512Fri"]
+# Share ArkLib's dependency checkouts and builds (ArkLib is checked out next to this package by
+# ../reproduce.sh).
+packagesDir = "../arklib/.lake/packages"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "Arklib"
+path = "../arklib"
+
+# Generated slot arithmetic (module files).
+[[lean_lib]]
+name = "G512"
+roots = ["G512.Arithmetic", "G512.Arithmetic256", "G512.Arithmetic128"]
+
+# The FRI results. Classic (non-module) files, as in ArkLibTest: `#print axioms` needs proof bodies.
+[[lean_lib]]
+name = "G512Fri"
+roots = ["G512.FriOneFold", "G512.FriOneFoldK", "G512.FriTwoFold", "G512.FriThreeFold", "G512.FriThreeFoldTheta", "G512.FriThreeFoldThetaK"]
+allowNonModules = true

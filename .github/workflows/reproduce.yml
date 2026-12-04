@@ -1,0 +1,22 @@
+name: reproduce
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generated arithmetic matches its generator
+        run: ./scripts/check_generated.sh
+      - name: Tables of NOTE.md
+        run: python3 scripts/table.py
+      - name: Rebuild the Lean results (no cache except Mathlib's)
+        run: /usr/bin/time -f "wall %e s, max RSS %M KB" ./reproduce.sh "$RUNNER_TEMP/work"
