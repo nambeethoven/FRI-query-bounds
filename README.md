@@ -40,7 +40,8 @@ The workflow in `.github/workflows/reproduce.yml` runs all three on a fresh runn
 | `pkg/G512/Arithmetic*.lean` | generated slot inequalities, checked by kernel reduction |
 | `scripts/` | the generator, the tables and the Johnson parameter search |
 
-Every theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+The 17 declarations audited by `#print axioms` in `FriThreeFoldThetaK.lean` use only the axioms
+`propext`, `Classical.choice` and `Quot.sound`.
 
 ## Credits
 

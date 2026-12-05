@@ -86,11 +86,11 @@ most 2^-128.
 | `johnson_127_delta_4382` | Johnson | 1031/2048 | 4382/8192 | 127 | 2^-128.257 | 2^-128.154 |
 | `johnson_127_delta_4121` | Johnson | 4121/8192 | 4121/8192 | 127 | 2^-128.122 | 2^-128.028 |
 
-`same_delta` and `same_delta_4382` combine the two bounds at one δ. Each also gives an input
-outside the proximity language at that δ, so neither statement is vacuous. The instance's
-hypotheses hold for K: a primitive 1024th root of unity exists, and the characteristic condition
-of our certificates holds. Every theorem uses only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+`same_delta` and `same_delta_4382` combine the two bounds at one δ. Each also gives an input outside
+the proximity language at that δ, so neither statement is vacuous. The instance's hypotheses hold
+for K: a primitive 1024th root of unity exists, and the characteristic condition of our certificates
+holds. The 17 declarations audited by `#print axioms` in `FriThreeFoldThetaK.lean`, which include
+all of the statements above, use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 **Why the gap.** The folding terms are close (2^-132.25 and 2^-132.02), so the difference comes
 mainly from the query term. With θ ≤ δ, as in the rows above with θ = δ, the query term is
@@ -141,8 +141,6 @@ from 4382/8192. For inputs at distance at least 4382/8192, ours reaches the same
 - Nothing is claimed for Fiat–Shamir, grinding, Plonky3 or any deployed parameter set.
 - Builds are targeted, on ArkLib commit `e9bcc82`. They are not a full validation of ArkLib, and
   not on its current main.
-- Two files of the package (`FriTwoFoldK` and `FriThreeFoldK`) set `maxRecDepth 8192`. Neither
-  is imported by the results above, and the setting is a resource limit that adds no axiom.
 
 ## 6. Reproduction
 
@@ -177,7 +175,7 @@ Mathlib's.
 - There are no Lean warnings. The only warning in the log is Lake's notice that a dependency's
   prebuilt release could not be fetched, so it was built from source.
 
-The commit after `e5df586` changes only this note.
+Later commits change only `NOTE.md` and `README.md`.
 
 ## Credits
 
