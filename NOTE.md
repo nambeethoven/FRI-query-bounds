@@ -164,8 +164,20 @@ Everything runs from a checkout of this repository.
 - **Johnson parameter search**: in `scripts/johnson/`, `bounds.py` uses the standard library only.
   `jbase.py` and `jexact.py` need `mpmath`; run them from that directory.
 
-**Verified run.** TO BE FILLED from the clean run of this exact tree: commit, date, wall time and
-memory, and the `#print axioms` output.
+**Verified run.** On 4 December 2026, `.github/workflows/reproduce.yml` ran on a fresh
+GitHub-hosted runner (ubuntu-26.04) at commit `e5df586` of this repository. The only cache was
+Mathlib's.
+
+- `scripts/check_generated.sh` regenerated the three arithmetic files byte for byte.
+- `scripts/table.py` printed the tables above.
+- `reproduce.sh` cloned ArkLib `e9bcc82`, completed `lake build G512.FriThreeFoldThetaK` (9074 jobs)
+  and exited 0 after 1210 s, with a maximum resident memory of 4.2 GB.
+- All 17 `#print axioms` in `FriThreeFoldThetaK.lean` report `[propext, Classical.choice,
+  Quot.sound]`.
+- There are no Lean warnings. The only warning in the log is Lake's notice that a dependency's
+  prebuilt release could not be fetched, so it was built from source.
+
+The commit after `e5df586` changes only this note.
 
 ## Credits
 
